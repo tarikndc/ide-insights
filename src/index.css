@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f4f7f6;          /* Clean iDE Soft Teal-Grey Background */
+  --sidebar: #ffffff;     /* Crisp White Sidebar Navigation */
+  --card: #ffffff;        /* Crisp White Cards */
+  --ink: #002d33;         /* Deep iDE Forest Teal Ink */
+  --accent: #004851;      /* Core iDE Deep Pine Teal Brand Color */
+  --line: #e2eded;        /* Soft iDE Grey-Teal Lines */
+  --low-stock: #d9381e;   /* Urgent Red */
+  --pending: #f37021;     /* Active/Pending iDE Orange */
+  --success: #009fad;     /* Vibrant iDE Teal-Turquoise */
+  --f-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --f-mono: 'JetBrains Mono', 'ui-monospace', 'Courier New', monospace;
+}
+
+@theme {
+  --color-brand-bg: var(--bg);
+  --color-brand-sidebar: var(--sidebar);
+  --color-brand-card: var(--card);
+  --color-brand-ink: var(--ink);
+  --color-brand-accent: var(--accent);
+  --color-brand-line: var(--line);
+  --color-brand-low: var(--low-stock);
+  --color-brand-pending: var(--pending);
+  --color-brand-success: var(--success);
+}
+
+body {
+  font-family: var(--f-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar tuning for high density aesthetics */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* High Density utility helper classes */
+.font-sans-brand {
+  font-family: var(--f-sans);
+}
+
+.font-mono-brand {
+  font-family: var(--f-mono);
+}
+
+/* Background Utility Matches */
+.bg-brand-sidebar {
+  background-color: var(--sidebar);
+}
+
+/* Animation helpers */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* High Density custom print media overrides */
+@media print {
+  /* Prevent any clipping/scrollbar settings from hiding print output */
+  html, body, #root, div, main, aside, section {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Hide all elements by default */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Only show the targeted print section and its children */
+  #section-to-print, #section-to-print * {
+    visibility: visible !important;
+  }
+
+  /* Position target print element exactly at the top of the printed output */
+  #section-to-print {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Ensure explicitly hidden elements or buttons remain hidden */
+  .print-hidden, header, sidebar, .sidebar, .top-bar, .exports-bar, button, .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
